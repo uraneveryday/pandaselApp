@@ -36,7 +36,7 @@ public class AuthController {
         return ResponseEntity.ok(tokenInfo);
     }
 
-    private final String resetId = "본인아이디";
+    private final String resetId = "yanhan";
     private final String resetCode = "1112";
     private final long resetDeadline = System.nanoTime() + java.time.Duration.ofMinutes(10).toNanos();
     private int attemptsLeft = 5;
