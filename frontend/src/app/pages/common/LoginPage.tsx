@@ -299,6 +299,13 @@ export function LoginPage() {
                                 ? t("login.loading")
                                 : t("login.submit")}
                         </button>
+                        {!studentMode && (
+                            <button type="button" disabled={isLoading}
+                                onClick={() => navigate("/teacher-reset")}
+                                className="mt-4 w-full text-sm font-semibold text-blue-600 hover:underline">
+                                선생님 비밀번호 재설정
+                            </button>
+                        )}
                     </form>
 
                     <button type="button" disabled={isLoading}

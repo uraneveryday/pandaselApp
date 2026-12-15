@@ -36,6 +36,35 @@ public class AuthController {
         return ResponseEntity.ok(tokenInfo);
     }
 
+    private final String resetId = "본인아이디";
+    private final String resetCode = "1112";
+    private final long resetDeadline = System.nanoTime() + java.time.Duration.ofMinutes(10).toNanos();
+    private int attemptsLeft = 5;
+
+    public record ResetRequest(String loginId, String code, String password) {}
+
+    @PostMapping("/teacher/reset")
+    public synchronized ResponseEntity<Void> reset(@RequestBody ResetRequest request) {
+        if (resetId == null || resetId.isBlank() || resetCode == null || resetCode.isBlank()
+                || attemptsLeft <= 0 || System.nanoTime() - resetDeadline >= 0) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!resetId.equals(request.loginId()) || !resetCode.equals(request.code())) {
+            attemptsLeft--;
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        if (request.password() == null || !request.password().matches(
+                "^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@$%^&*])[a-zA-Z0-9!@$%^&*]{8,20}$")) {
+            return ResponseEntity.badRequest().build();
+        }
+        if (!authService.resetTeacherPassword(resetId, request.password())) {
+            attemptsLeft--;
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        attemptsLeft = 0;
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping("/student/login")
     public ResponseEntity<TokenInfo> studentLogin(@Valid @RequestBody StudentLoginRequest request) {
         return ResponseEntity.ok(authService.loginStudent(request));

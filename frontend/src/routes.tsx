@@ -8,6 +8,7 @@ import { RankingPage } from "./app/pages/student/RankingPage";
 import { Layout } from "./app/components/Layout";
 
 // 공통 인증 페이지
+import { TeacherResetPage } from "./app/pages/common/TeacherResetPage";
 import { LoginPage } from "./app/pages/common/LoginPage";
 import { RegisterPage } from "./app/pages/teacher/RegisterPage";
 
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
         path: "/",
         element: <RootRedirect />,
     },
+    { path: "/teacher-reset", Component: TeacherResetPage },
     { path: "/login", Component: LoginPage },
     { path: "/register", Component: RegisterPage },
 

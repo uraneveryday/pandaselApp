@@ -41,6 +41,16 @@ public class AuthService {
     private final TeacherRepository teacherRepository;
 
     @Transactional
+    public boolean resetTeacherPassword(String loginId, String password) {
+        User user = userRepository.findByLoginId(loginId).orElse(null);
+        if (!(user instanceof Teacher) || user.getRole() != Role.TEACHER) {
+            return false;
+        }
+        user.setPassword(passwordEncoder.encode(password));
+        return true;
+    }
+
+    @Transactional
     public Long register(SignUpRequest signUpRequest) {
         if (userRepository.existsByLoginId(signUpRequest.getUserId().trim())) {
             throw new DuplicateResourceException("userId", "LOGIN_ID_ALREADY_EXISTS", "이미 사용 중인 아이디입니다.");
